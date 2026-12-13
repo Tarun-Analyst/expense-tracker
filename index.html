@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="style.css" />
   <!-- Chart.js CDN: external library ko script tag se load karte hain, install nahi karna padta -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <!-- defer: HTML parse hone ke baad script chalta hai, isliye DOM ready milta hai -->
-  <script src="script.js" defer></script>
+  <!-- type="module" zaroori hai, kyunki Firebase ke import statements module mein hi chalte hain.
+       Ye Chart.js wali line ke NEECHE rehna chahiye -->
+  <script type="module" src="script.js"></script>
 </head>
 <body>
   <main class="app">
@@ -20,69 +21,88 @@
       <p>Track every rupee you spend.</p>
     </header>
 
-    <!-- Summary cards: JS inme numbers bharta hai (id se element pakadte hain) -->
-    <section class="summary">
-      <div class="card big">
-        <span class="label">Spent this period</span>
-        <strong id="totalSpent">₹0</strong>
-        <small id="totalUsd"></small>
-      </div>
-      <div class="card">
-        <span class="label">Top category</span>
-        <strong id="topCategory">-</strong>
-      </div>
-      <div class="card">
-        <span class="label">Monthly budget</span>
-        <div class="budget-row">
-          <input type="number" id="budgetInput" min="0" placeholder="Set budget" />
+    <!-- Login screen: user login nahi hai to ye dikhta hai -->
+    <section id="loginBox" class="card login">
+      <h2>Sign in to start</h2>
+      <p>Your expenses are saved in the cloud, so you can open them on any device.</p>
+      <button id="loginBtn" type="button">Continue with Google</button>
+      <small>By signing in, you agree that your name, email and expenses are stored in the cloud.</small>
+    </section>
+
+    <!-- User bar: login hone ke baad naam aur logout -->
+    <div id="userBar" class="userbar" hidden>
+      <span>Hi, <b id="userName"></b></span>
+      <button id="logoutBtn" type="button" class="ghost">Sign out</button>
+    </div>
+
+    <!-- Ye div login ke baad hi dikhega. Poora app content isi ke andar hai -->
+    <div id="appContent" hidden>
+
+      <!-- Summary cards: JS inme numbers bharta hai (id se element pakadte hain) -->
+      <section class="summary">
+        <div class="card big">
+          <span class="label">Spent this period</span>
+          <strong id="totalSpent">₹0</strong>
+          <small id="totalUsd"></small>
         </div>
-        <div class="bar"><div id="budgetFill"></div></div>
-        <small id="budgetText">No budget set</small>
-      </div>
-    </section>
-
-    <section class="layout">
-      <!-- LEFT: form -->
-      <form id="expenseForm" class="card form">
-        <h2 id="formTitle">Add expense</h2>
-        <label>Title
-          <input type="text" id="title" placeholder="e.g. Chai with friends" required />
-        </label>
-        <label>Amount (₹)
-          <input type="number" id="amount" min="1" step="0.01" required />
-        </label>
-        <label>Category
-          <select id="category">
-            <option>Food</option>
-            <option>Travel</option>
-            <option>Shopping</option>
-            <option>Bills</option>
-            <option>Health</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Date
-          <input type="date" id="date" required />
-        </label>
-        <button type="submit" id="submitBtn">Add expense</button>
-        <button type="button" id="cancelEdit" class="ghost" hidden>Cancel edit</button>
-      </form>
-
-      <!-- RIGHT: filters + list -->
-      <div class="card list-box">
-        <div class="filters">
-          <input type="search" id="search" placeholder="Search title" />
-          <select id="filterCategory"><option value="All">All categories</option></select>
-          <input type="month" id="filterMonth" />
+        <div class="card">
+          <span class="label">Top category</span>
+          <strong id="topCategory">-</strong>
         </div>
-        <ul id="expenseList"></ul>
-      </div>
-    </section>
+        <div class="card">
+          <span class="label">Monthly budget</span>
+          <div class="budget-row">
+            <input type="number" id="budgetInput" min="0" placeholder="Set budget" />
+          </div>
+          <div class="bar"><div id="budgetFill"></div></div>
+          <small id="budgetText">No budget set</small>
+        </div>
+      </section>
 
-    <section class="charts">
-      <div class="card"><h2>By category</h2><canvas id="pieChart"></canvas></div>
-      <div class="card"><h2>Last 6 months</h2><canvas id="barChart"></canvas></div>
-    </section>
+      <section class="layout">
+        <!-- LEFT: form -->
+        <form id="expenseForm" class="card form">
+          <h2 id="formTitle">Add expense</h2>
+          <label>Title
+            <input type="text" id="title" placeholder="e.g. Chai with friends" required />
+          </label>
+          <label>Amount (₹)
+            <input type="number" id="amount" min="1" step="0.01" required />
+          </label>
+          <label>Category
+            <select id="category">
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Health</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Date
+            <input type="date" id="date" required />
+          </label>
+          <button type="submit" id="submitBtn">Add expense</button>
+          <button type="button" id="cancelEdit" class="ghost" hidden>Cancel edit</button>
+        </form>
+
+        <!-- RIGHT: filters + list -->
+        <div class="card list-box">
+          <div class="filters">
+            <input type="search" id="search" placeholder="Search title" />
+            <select id="filterCategory"><option value="All">All categories</option></select>
+            <input type="month" id="filterMonth" />
+          </div>
+          <ul id="expenseList"></ul>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="card"><h2>By category</h2><canvas id="pieChart"></canvas></div>
+        <div class="card"><h2>Last 6 months</h2><canvas id="barChart"></canvas></div>
+      </section>
+
+    </div> <!-- appContent band -->
   </main>
 </body>
-</html>
+</html> 

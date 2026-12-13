@@ -1,0 +1,108 @@
+/* CSS variables (:root) - colors ek jagah define, poore project mein reuse. Theme badalna ho to sirf yahan badlo */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --ink: #17202e;
+  --muted: #6b7686;
+  --line: #e1e6ee;
+  --brand: #2f4bff;
+  --danger: #e5484d;
+  --ok: #12a06b;
+  --radius: 18px;
+}
+
+/* box-sizing: border-box -> padding width ke andar count hota hai, layout nahi bigadta */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+
+.top h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.top p { color: var(--muted); margin-bottom: 24px; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+h2 { font-size: 1.05rem; margin-bottom: 14px; }
+
+/* CSS Grid: 2D layout. repeat(auto-fit, minmax()) = screen ke hisab se columns khud adjust */
+.summary {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card.big { background: var(--brand); color: #fff; border: none; }
+.card.big .label, .card.big small { color: #cfd6ff; }
+.label { display: block; color: var(--muted); font-size: 0.85rem; }
+.summary strong { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0; }
+
+.budget-row input { width: 100%; margin: 8px 0; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+#budgetFill { height: 100%; width: 0; background: var(--ok); transition: width 0.4s; }
+#budgetFill.over { background: var(--danger); }
+
+.layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+
+.form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+input, select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbfd;
+  color: var(--ink);
+}
+/* :focus-visible -> keyboard se navigate karne wale ko outline dikhti hai (accessibility) */
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit; font-weight: 700;
+  padding: 12px; border: none; border-radius: 12px;
+  background: var(--ink); color: #fff; cursor: pointer;
+}
+button:hover { opacity: 0.88; }
+button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters input[type="search"] { flex: 1; min-width: 140px; }
+
+#expenseList { list-style: none; padding: 0; max-height: 420px; overflow-y: auto; }
+#expenseList li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.info { flex: 1; min-width: 0; }
+.info b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.info small { color: var(--muted); }
+.amt { font-weight: 700; }
+.icon-btn { background: none; color: var(--muted); padding: 6px 8px; font-size: 0.8rem; }
+.icon-btn.del:hover { color: var(--danger); }
+.empty { color: var(--muted); text-align: center; padding: 32px 0; }
+
+.charts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
+
+/* Responsive: chhoti screen (mobile) par sab kuch ek column mein */
+@media (max-width: 800px) {
+  .summary, .layout, .charts { grid-template-columns: 1fr; }
+}
+
+/* prefers-reduced-motion: jo users animation nahi chahte unke liye band */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
